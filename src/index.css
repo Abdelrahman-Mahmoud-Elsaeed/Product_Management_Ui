@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  /* ====================================================
+     1. MASTER COLOR GUIDE (Source of Truth)
+  ==================================================== */
+  --font-poppins: Poppins, sans-serif;
+
+  /* Backgrounds */
+  --color-bg-main: #FFFFFF;
+  
+  /* Primary Colors */
+  --color-primary-white: #FFFFFF;
+  --color-primary-dark: #363738;
+  
+  /* Secondary Colors */
+  --color-secondary-light: #F5F5F5;
+  --color-secondary-cream: #FEFAF1;
+  --color-secondary-red: #DB4444; 
+  
+  /* Text Colors */
+  --color-text-1: #FFFFFF;
+  --color-text-2: #808488; 
+  --color-text-card: #000000;
+  
+  /* Buttons & Interactive */
+  --color-btn-1: #47B486; 
+  --color-btn-2: #DB4444; 
+  --color-btn-hover-1: #E48282; 
+  --color-btn-hover-2: #9CBCE3; 
+
+
+  /* ====================================================
+     2. SUPPLEMENTAL COLORS (Expanded Sub-names)
+  ==================================================== */
+  
+  /* Supplemental Backgrounds & Lines */
+  --color-bg-off-white: #F9FAFB;
+  --color-bg-input: #F4F4F6; 
+  --color-line: #E9EAEC; 
+
+  /* Supplemental Text */
+  --color-text-title-active: #18253C; 
+  --color-text-body-alt: #4D566B; 
+  --color-text-label: #9096A2; 
+  --color-text-placeholder: #D1D4DB; 
+
+  /* Supplemental Brand Colors */
+  --color-primary-purple: #773FE2; 
+  --color-secondary-blue: #315CEA; 
+  
+  /* Status Colors */
+  --color-success: #10B981; 
+  --color-error: #F43F5E; 
+  --color-warning: #F59E0B; 
+
+  /* Shadows */
+  --shadow-default: 0px 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ====================================================
+   3. BASE HTML STYLES
+==================================================== */
+@layer base {
+  body {
+    /* Using the Master Guide for the main app background and text */
+    background-color: var(--color-bg-main);
+    color: var(--color-text-2); 
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-text-1);
+  }
+
+  * {
+    /* Using supplemental line color for default borders */
+    border-color: var(--color-line);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
