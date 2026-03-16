@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { HeartIcon, EyeOpenIcon, StarFilledIcon, StarIcon } from '@radix-ui/react-icons';
+import { useNavigate } from 'react-router-dom';
 
 // Match this with the DB schema we created
 interface ProductImage {
@@ -37,7 +38,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 }) => {
   const [isAdded, setIsAdded] = useState(false);
   const [isInWishlist, setIsInWishlist] = useState(false);
-
+  const navigate = useNavigate();
   const displayImage = typeof image === 'string' ? image : (image?.medium || image?.large || '/placeholder.jpg');
 const placeholderImage = typeof image === "string"
   ? image
@@ -91,7 +92,7 @@ const placeholderImage = typeof image === "string"
   };
 
   return (
-    <div className="flex flex-col group cursor-pointer w-full">
+    <div className="flex flex-col group cursor-pointer w-full"   onClick={() => navigate(`/product/${_id}`)}>
       <div className="relative bg-bg-input rounded-sm flex items-center justify-center h-64 p-8 mb-4 overflow-hidden">
         {discount && (
           <span className="absolute top-3 left-3 z-10 bg-secondary-red text-text-1 text-xs px-3 py-1 rounded">

@@ -14,6 +14,8 @@ import { TopHeader } from "./components/layout/TopHeader";
 import { Nav } from "./components/layout/Nav";
 import { Footer } from "./components/layout/Footer";
 import { ProductDetails } from "./pages/ProductDetails";
+import { AuthGuard } from "./guard/AuthGuard";
+import { GuestGuard } from "./guard/GuestGuard";
 
 
 const Layout = () => {
@@ -36,11 +38,21 @@ const router = createBrowserRouter([
     errorElement: <NotFound />,
     children: [
       { path: "/", element: <Home /> },
-      { path: "signup", element: <Signup /> },
-      { path: "login", element: <Login /> },
-      { path: "account", element: <Account /> },
+      {
+        element: <GuestGuard />,
+        children: [
+          { path: "signup", element: <Signup /> },
+          { path: "login", element: <Login /> },
+        ],
+      },
+      {
+        element: <AuthGuard />,
+        children: [
+          { path: "account", element: <Account /> },
+          { path: "checkout", element: <Checkout /> },
+        ],
+      },
       { path: "cart", element: <Cart /> },
-      { path: "checkout", element: <Checkout /> },
       { path: "product/:id", element: <ProductDetails /> },
       { path: "wishlist", element: <Wishlist /> },
       { path: "about", element: <About /> },

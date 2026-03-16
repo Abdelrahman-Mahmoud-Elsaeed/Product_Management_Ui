@@ -12,4 +12,9 @@ export const productService = {
     const response = await apiClient.get<ApiResponse<Product>>(ENDPOINTS.PRODUCTS.GET_ONE(id));
     return response.data.data;
   },
+  
+  getRelated: async (categoryId: string): Promise<Product[]> => {
+    const response = await apiClient.get<ApiResponse<ProductsResponse>>(`/products?category=${categoryId}&limit=4`);
+    return response.data.data.products;
+  }
 };

@@ -32,13 +32,20 @@ export const useAuthCheck = () => {
   const [isAuth, setIsAuth] = useState(false);
   const [loading, setLoading] = useState(true);
 
+  const checkAuth = async () => {
+    const valid = await authService.verifyToken();
+    setIsAuth(valid);
+    setLoading(false);
+  };
+
   useEffect(() => {
-    const check = async () => {
-      const valid = await authService.verifyToken();
-      setIsAuth(valid);
-      setLoading(false);
+    checkAuth();
+
+    window.addEventListener("authChanged", checkAuth);
+
+    return () => {
+      window.removeEventListener("authChanged", checkAuth);
     };
-    check();
   }, []);
 
   return { isAuth, loading };
